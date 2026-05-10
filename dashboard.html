@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎛️ Hangout Bot Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="bot-logo">🎛️</div>
+        <h1>Hangout Bot</h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="overview">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Überblick</span>
+        </a>
+        <a href="#" class="nav-item" data-page="servers">
+          <span class="nav-icon">🏰</span>
+          <span class="nav-label">Server</span>
+        </a>
+        <a href="#" class="nav-item" data-page="logs">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Logs</span>
+        </a>
+        <a href="#" class="nav-item" data-page="users">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">Benutzer</span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Einstellungen</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <h2 id="pageTitle">Überblick</h2>
+        </div>
+        <div class="topbar-right">
+          <span class="user-info">👤 <span id="userName">Loading...</span></span>
+        </div>
+      </header>
+
+      <!-- CONTENT AREA -->
+      <div class="content">
+        <!-- OVERVIEW PAGE -->
+        <section id="overview-page" class="page active">
+          <div class="page-header">
+            <h1>📊 Dashboard Überblick</h1>
+            <p>Alle wichtigen Informationen auf einen Blick</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">🏰</div>
+              <div class="stat-content">
+                <h3>Server</h3>
+                <p class="stat-value" id="guildCount">-</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">👥</div>
+              <div class="stat-content">
+                <h3>Benutzer</h3>
+                <p class="stat-value" id="userCount">-</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">⚠️</div>
+              <div class="stat-content">
+                <h3>Warnungen</h3>
+                <p class="stat-value" id="warningCount">-</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📝</div>
+              <div class="stat-content">
+                <h3>Notizen</h3>
+                <p class="stat-value" id="noteCount">-</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-column">
+            <!-- RECENT LOGS -->
+            <div class="card">
+              <h3>📋 Letzte Aktivitäten</h3>
+              <div class="logs-list" id="recentLogs">
+                <p class="placeholder">Keine Logs vorhanden</p>
+              </div>
+            </div>
+
+            <!-- SERVERS OVERVIEW -->
+            <div class="card">
+              <h3>🏰 Meine Server</h3>
+              <div class="servers-quick" id="serversQuick">
+                <p class="placeholder">Lädt...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SERVERS PAGE -->
+        <section id="servers-page" class="page">
+          <div class="page-header">
+            <h1>🏰 Server Management</h1>
+            <p>Verwalte alle Server, auf denen der Bot aktiv ist</p>
+          </div>
+
+          <div class="servers-grid" id="serversGrid">
+            <p class="placeholder">Lädt...</p>
+          </div>
+        </section>
+
+        <!-- LOGS PAGE -->
+        <section id="logs-page" class="page">
+          <div class="page-header">
+            <h1>📋 Bot Logs</h1>
+            <p>Alle Aktivitäten und Ereignisse</p>
+          </div>
+
+          <div class="filters">
+            <input type="text" id="logFilter" placeholder="🔍 Nach Aktion filtern..." class="input-field">
+            <select id="logTypeFilter" class="input-field">
+              <option value="">Alle Typen</option>
+              <option value="warn">Verwarnung</option>
+              <option value="note">Notiz</option>
+              <option value="ban">Ban</option>
+              <option value="kick">Kick</option>
+            </select>
+          </div>
+
+          <div class="logs-table" id="logsTable">
+            <p class="placeholder">Lädt...</p>
+          </div>
+        </section>
+
+        <!-- USERS PAGE -->
+        <section id="users-page" class="page">
+          <div class="page-header">
+            <h1>👥 Benutzer Verwaltung</h1>
+            <p>Verwalte Warnungen, Notizen und Moderation</p>
+          </div>
+
+          <div class="user-search">
+            <input type="text" id="userSearchInput" placeholder="👤 User ID eingeben..." class="input-field">
+            <button class="btn btn-primary" id="userSearchBtn">Suchen</button>
+          </div>
+
+          <div id="userResult" style="display: none;">
+            <div class="card">
+              <div class="user-header">
+                <h2 id="resultUserName"></h2>
+                <span class="user-id" id="resultUserId"></span>
+              </div>
+
+              <div class="user-tabs">
+                <button class="tab-btn active" data-tab="warnings">⚠️ Warnungen</button>
+                <button class="tab-btn" data-tab="notes">📝 Notizen</button>
+                <button class="tab-btn" data-tab="actions">⚙️ Aktionen</button>
+              </div>
+
+              <!-- WARNINGS TAB -->
+              <div class="tab-content active" id="warnings-content">
+                <div id="warningsList" class="list"></div>
+                <button class="btn btn-danger" id="addWarningBtn">+ Verwarnung</button>
+              </div>
+
+              <!-- NOTES TAB -->
+              <div class="tab-content" id="notes-content">
+                <div id="notesList" class="list"></div>
+                <button class="btn btn-success" id="addNoteBtn">+ Notiz</button>
+              </div>
+
+              <!-- ACTIONS TAB -->
+              <div class="tab-content" id="actions-content">
+                <div class="actions-grid">
+                  <button class="btn btn-warning">🔇 Muten</button>
+                  <button class="btn btn-danger">🚫 Bannen</button>
+                  <button class="btn btn-info">👢 Kicken</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section id="settings-page" class="page">
+          <div class="page-header">
+            <h1>⚙️ Einstellungen</h1>
+            <p>Konfiguriere deinen Server</p>
+          </div>
+
+          <div class="settings-container">
+            <!-- SERVER SELECTOR -->
+            <div class="card">
+              <h3>🏰 Server auswählen</h3>
+              <select id="settingsGuildSelect" class="input-field">
+                <option value="">Bitte wähle einen Server...</option>
+              </select>
+            </div>
+
+            <!-- SETTINGS FORM -->
+            <div id="settingsForm" style="display: none;">
+              <!-- GENERAL SETTINGS -->
+              <div class="card">
+                <h3>🔧 Allgemeine Einstellungen</h3>
+                <div class="form-group">
+                  <label>
+                    <input type="checkbox" id="setting_enabled" checked>
+                    <span>Bot aktiviert</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- MODERATION SETTINGS -->
+              <div class="card">
+                <h3>⚔️ Moderation</h3>
+                <div class="form-group">
+                  <label>
+                    <input type="checkbox" id="setting_inviteProtection" checked>
+                    <span>Invite-Schutz</span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label>Moderation Rolle:</label>
+                  <select id="setting_moderationRole" class="input-field"></select>
+                </div>
+              </div>
+
+              <!-- VOICE CHAT SETTINGS -->
+              <div class="card">
+                <h3>🎙️ Voice Chat</h3>
+                <div class="form-group">
+                  <label>
+                    <input type="checkbox" id="setting_autoCreateVC" checked>
+                    <span>Automatische VC-Erstellung</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- LOG SETTINGS -->
+              <div class="card">
+                <h3>📋 Logging</h3>
+                <div class="form-group">
+                  <label>Log-Kanal:</label>
+                  <select id="setting_logChannel" class="input-field"></select>
+                </div>
+              </div>
+
+              <!-- TRUSTED USERS -->
+              <div class="card">
+                <h3>🔑 Vertrauenspersonen</h3>
+                <p class="help-text">User IDs die Zugriff auf dieses Dashboard haben</p>
+                <div id="trustedUsersList" class="list"></div>
+                <div class="form-group">
+                  <input type="text" id="newTrustedUserId" placeholder="User ID eingeben..." class="input-field">
+                  <button class="btn btn-primary" id="addTrustedUserBtn">+ Hinzufügen</button>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary btn-large" id="saveSettingsBtn">💾 Speichern</button>
+                <button class="btn btn-secondary btn-large" id="resetSettingsBtn">↻ Zurücksetzen</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="modalForm">
+        <textarea id="modalInput" placeholder="Text eingeben..." class="input-field"></textarea>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Speichern</button>
+          <button type="button" class="btn btn-secondary close-btn-alt">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
